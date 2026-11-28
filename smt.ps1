@@ -2,23 +2,23 @@
 Write-Host "smt.ps1 - Version 1.68"
 # Part 0 - Set Window Geometry
 # [PartVersion v1.0]
-Add-Type @"
-    using System;
-    using System.Runtime.InteropServices;
-    public class Window {
-        [DllImport("kernel32.dll")]
-        public static extern IntPtr GetConsoleWindow();
-        [DllImport("user32.dll")]
-        public static extern bool MoveWindow(IntPtr hWnd, int X, int Y, int nWidth, int nHeight, bool bRepaint);
-    }
-"@
-$consoleWindow = [Window]::GetConsoleWindow()
-Add-Type -AssemblyName System.Windows.Forms
-$screenHeight = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea.Height
-$windowHeight = 300
-$windowWidth = 500
-$posY = $screenHeight - $windowHeight
-[Window]::MoveWindow($consoleWindow, 0, $posY, $windowWidth, $windowHeight, $true) | Out-Null
+#Add-Type @"
+#    using System;
+#    using System.Runtime.InteropServices;
+#    public class Window {
+#        [DllImport("kernel32.dll")]
+#        public static extern IntPtr GetConsoleWindow();
+#        [DllImport("user32.dll")]
+#        public static extern bool MoveWindow(IntPtr hWnd, int X, int Y, int nWidth, int nHeight, bool bRepaint);
+#    }
+#"@
+#$consoleWindow = [Window]::GetConsoleWindow()
+#Add-Type -AssemblyName System.Windows.Forms
+#$screenHeight = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea.Height
+#$windowHeight = 300
+#$windowWidth = 500
+#$posY = $screenHeight - $windowHeight
+#[Window]::MoveWindow($consoleWindow, 0, $posY, $windowWidth, $windowHeight, $true) | Out-Null
 # Part 3 - Define Task Variables
 # [PartVersion v1.4]
 $task1Name = "SO Upgrade Assistant"
