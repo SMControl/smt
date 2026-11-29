@@ -16,7 +16,7 @@ $consoleWindow = [Window]::GetConsoleWindow()
 Add-Type -AssemblyName System.Windows.Forms
 $screenHeight = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea.Height
 $windowHeight = 700
-$windowWidth = 700
+$windowWidth = 850
 $posY = $screenHeight - $windowHeight
 [Window]::MoveWindow($consoleWindow, 0, $posY, $windowWidth, $windowHeight, $true) | Out-Null
 # Part 3 - Define Task Variables
